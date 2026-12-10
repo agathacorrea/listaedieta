@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Cardápio da Agatha</title>
+<meta name="claude:search" content="Cardápio semanal de gestante com sete dias de refeições, lista de compras editável (itens novos, categorias como limpeza e higiene, checklist e preços preenchíveis), e contador de água por garrafas de 1 litro. Parecido com um planner de refeições e lista de supermercado. Visual lavanda com cartões coloridos e arredondados, pensado para o celular.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--bg:#e9e2ff;--card:#fff;--ink:#14101f;--mut:#5d5578;--line:#cfc3f5;--ac:#14101f;--on:#fff;--lav:#c5b5ff;--org:#ffb64d;--per:#8f9cff;--pink:#ff5cc6;--wa:#4a5cf0;--was:#d9ddff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--card:#1b1a22;--ink:#fff;--mut:#b4aed0;--line:#34303f;--ac:#fff;--on:#000;--wa:#9aa5ff;--was:#262a52;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#000;--card:#1b1a22;--ink:#fff;--mut:#b4aed0;--line:#34303f;--ac:#fff;--on:#000;--wa:#9aa5ff;--was:#262a52;color-scheme:dark}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 "Poppins",system-ui,sans-serif;padding-bottom:110px}
+main{max-width:620px;margin:0 auto;padding:18px 16px}
+h1,h2,h3{font-weight:800;margin:0;letter-spacing:-.02em}
+.sub{color:var(--mut);margin:4px 0 16px;font-size:14px}
+.hero{position:relative;overflow:hidden;background:var(--lav);color:#14101f;border-radius:30px;padding:24px 20px;min-height:150px;margin-bottom:16px;display:flex;align-items:center}
+.hero h1{font-size:32px;line-height:1.05}
+.hero p{margin:8px 0 0;font-size:13px;font-weight:600}
+.hero div{max-width:62%}
+.hero svg{position:absolute;right:-16px;top:50%;width:160px;height:160px;transform:translateY(-50%) rotate(12deg);filter:drop-shadow(0 8px 10px rgba(80,40,160,.35))}
+.panel{display:none}.panel.show{display:block}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));width:min(92%,440px);background:var(--ac);border-radius:999px;display:flex;gap:4px;padding:6px;z-index:5}
+nav button{flex:1;border:0;background:none;color:var(--on);opacity:.75;font:600 14px "Poppins",sans-serif;padding:12px 4px;border-radius:999px;cursor:pointer}
+nav button.on{background:var(--on);color:var(--ac);opacity:1}
+button:focus-visible,input:focus-visible{outline:3px solid var(--wa);outline-offset:2px}
+#days{display:flex;gap:6px;overflow-x:auto;padding:4px 2px 10px;margin-bottom:6px}
+#days button{flex:1;min-width:46px;position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;border:2px solid var(--ink);background:transparent;color:var(--ink);padding:14px 2px 12px;border-radius:999px;font:500 12px "Poppins",sans-serif;cursor:pointer}
+#days button b{font-size:16px;font-weight:700}
+#days button.on{background:var(--ac);color:var(--on)}
+#days i{position:absolute;top:6px;left:50%;margin-left:-3px;width:6px;height:6px;border-radius:50%;background:var(--pink)}
+#nx{background:var(--ac);color:var(--on);border-radius:999px;padding:10px 18px;font-weight:600;font-size:14px;margin-bottom:12px}
+#nx:empty{display:none}
+.day{display:none}.day.show{display:block}
+.day h2{font-size:26px;margin:10px 0 12px}
+.meal{display:flex;gap:14px;border-radius:26px;padding:16px 18px;margin-bottom:12px;color:#14101f;background:var(--card)}
+.c0{background:var(--org)}.c2{background:var(--per)}.c3{background:var(--pink)}.c5{background:var(--lav)}
+.meal.opt{background:transparent;border:2px dashed var(--mut);color:var(--ink)}
+.meal.next{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--ink)}
+.meal b{font-size:18px;font-weight:800;min-width:56px}
+.meal small{font-weight:600;opacity:.75;font-size:12px}
+.meal p{margin:2px 0 0;font-size:15px}
+.top{background:var(--lav);color:#14101f;border-radius:28px;padding:18px;margin-bottom:14px}
+.bar{height:12px;background:rgba(20,16,31,.15);border-radius:9px;overflow:hidden;margin:10px 0}
+.bar div{height:100%;background:#14101f;width:0;transition:width .3s;border-radius:9px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tot{font-weight:800;font-size:22px}
+.flt{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:14px;font-weight:600}
+.flt input{width:20px;height:20px;accent-color:#14101f}
+.cat h3{font-size:20px;margin:20px 4px 10px}
+.it{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:22px;padding:10px 14px;margin-bottom:8px}
+.it input[type=checkbox]{width:26px;height:26px;flex:none;accent-color:var(--ac)}
+.it .n{flex:1;min-width:0;font-weight:600}
+.it small{display:block;color:var(--mut);font-weight:500}
+.it.done .n{text-decoration:line-through;opacity:.5}
+.pr{width:84px;border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:8px 12px;font:inherit;text-align:right}
+.big{font-weight:800;font-size:60px;line-height:1;text-align:center;color:var(--wa);margin:10px 0 4px}
+.mid{text-align:center;color:var(--mut);margin:0 0 18px;font-weight:600}
+#bt{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:20px}
+.bo{width:62px;height:120px;border:3px solid var(--wa);border-radius:20px 20px 16px 16px;background:var(--card);position:relative;overflow:hidden;cursor:pointer;padding:0}
+.bo::before{content:"";position:absolute;top:-12px;left:18px;width:20px;height:12px;border:3px solid var(--wa);border-bottom:0;border-radius:4px 4px 0 0}
+.bo span{position:absolute;left:0;right:0;bottom:0;height:0;background:var(--wa);transition:height .3s}
+.bo.f span{height:100%}
+.ctl{display:flex;gap:10px;justify-content:center;margin-bottom:16px}
+.ctl button{border:0;background:var(--ac);color:var(--on);font:700 16px "Poppins",sans-serif;border-radius:999px;padding:12px 24px;cursor:pointer}
+.goal{display:flex;gap:8px;justify-content:center;align-items:center;color:var(--mut);font-weight:600}
+.goal button{border:2px solid var(--ink);background:transparent;color:var(--ink);font:600 15px "Poppins",sans-serif;border-radius:999px;padding:8px 18px;cursor:pointer}
+.goal button.on{background:var(--ac);color:var(--on)}
+footer{margin-top:24px;color:var(--mut);font-size:12px}
+.add{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.add input{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 14px;font:inherit;min-width:0}
+.add #aN,.add button{grid-column:1/-1}
+.add button{border:0;background:var(--ac);color:var(--on);font:700 15px "Poppins",sans-serif;border-radius:999px;padding:12px;cursor:pointer}
+.x{border:0;background:none;color:var(--mut);font:700 22px/1 "Poppins",sans-serif;cursor:pointer;padding:4px 6px}
+@media print{nav,.ctl,.flt,#days,#nx,.add,.x{display:none}.panel{display:block!important}#p-agua{display:none!important}.day{display:block!important;break-inside:avoid}body{background:#fff;color:#000;padding:0}.pr{border:0;border-bottom:1px solid #999;border-radius:0}.meal,.it,.top{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header class="hero"><div><h1>Cardápio da Agatha</h1><p>Semana 1, 27 semanas de gestação</p></div><svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="fg" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#ff9a3c"/></radialGradient></defs><g fill="url(#fg)"><ellipse cx="50" cy="26" rx="15" ry="25"/><ellipse cx="50" cy="26" rx="15" ry="25" transform="rotate(60 50 50)"/><ellipse cx="50" cy="26" rx="15" ry="25" transform="rotate(120 50 50)"/><ellipse cx="50" cy="26" rx="15" ry="25" transform="rotate(180 50 50)"/><ellipse cx="50" cy="26" rx="15" ry="25" transform="rotate(240 50 50)"/><ellipse cx="50" cy="26" rx="15" ry="25" transform="rotate(300 50 50)"/></g></svg></header>
+
+<section class="panel show" id="p-menu">
+<div id="days"></div>
+<div id="nx"></div>
+<div id="menu"></div>
+</section>
+
+<section class="panel" id="p-shop">
+<div class="top">
+<div class="row"><span>Itens comprados <b id="cnt"></b></span><span class="tot" id="tot"></span></div>
+<div class="bar"><div id="pg"></div></div>
+<label class="flt"><input type="checkbox" id="onlyN"> Mostrar só o que falta comprar</label>
+</div>
+<div class="add"><input id="aN" placeholder="Novo item" aria-label="Novo item"><input id="aQ" placeholder="Quantidade" aria-label="Quantidade"><input id="aC" list="cats" placeholder="Categoria" aria-label="Categoria"><datalist id="cats"></datalist><button id="aB">Adicionar à lista</button></div>
+<div id="shop"></div>
+<div class="ctl" style="margin-top:20px"><button id="rst">Nova compra: limpar marcações e preços</button></div>
+</section>
+
+<section class="panel" id="p-agua">
+<div class="big" id="wn"></div>
+<p class="mid" id="wm"></p>
+<div id="bt"></div>
+<div class="ctl"><button id="wmin" aria-label="Tirar 1 litro">− 1 L</button><button id="wplus" aria-label="Adicionar 1 litro">+ 1 L</button></div>
+<div class="goal">Meta: <button data-g="2">2 L</button><button data-g="3">3 L</button></div>
+<p class="sub" style="text-align:center;margin-top:12px">Confirme a meta com sua obstetra. O contador zera a cada dia.</p>
+</section>
+
+<footer>Organização do cardápio para revisão com a equipe de pré-natal. Não substitui avaliação nutricional individual.</footer>
+</main>
+
+<nav>
+<button data-t="menu" class="on">Cardápio</button>
+<button data-t="shop">Compras</button>
+<button data-t="agua">Água</button>
+</nav>
+
+<script>
+const $=s=>document.querySelector(s);
+const DN=["Segunda-feira","Terça-feira","Quarta-feira","Quinta-feira","Sexta-feira","Sábado","Domingo"];
+const DS=["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"];
+const SL=[["09h30","Café da manhã"],["12h","Opcional"],["13h30","Almoço"],["16h30","Lanche"],["19h","Opcional"],["21h","Jantar"]];
+const M=[
+["Cuscuz (100 g pronto) + 2 ovos mexidos bem cozidos + queijo branco pasteurizado (30 g).","1 banana média.","Frango grelhado (120 g) + arroz cozido (100 g, cerca de 4 colheres de sopa) + feijão (1 concha pequena) + salada.","Iogurte natural pasteurizado (170 g) + morangos (100 g) + aveia (15 g, 1 colher de sopa).","1 pera + queijo branco pasteurizado (30 g).","Batata assada (150 g) recheada com frango desfiado (100 g), queijo pasteurizado e espinafre."],
+["Panqueca de banana com 2 ovos bem cozidos + aveia (30 g) + 1 banana.","1 maçã.","Carne moída bem cozida (120 g) + purê de batata (150 g) + brócolis.","Tapioca (40 g de goma) com frango desfiado (60 g) e requeijão pasteurizado.","Iogurte natural pasteurizado (170 g).","Peixe bem cozido (120 g) + arroz cozido (100 g) + legumes assados."],
+["Tapioca (50 g de goma) + 2 ovos mexidos bem cozidos + queijo branco (30 g).","Mamão (150 g) com aveia (15 g).","Frango na air fryer (120 g) + mandioca cozida (120 g) + feijão (1 concha pequena) + salada.","Iogurte natural pasteurizado (170 g) + banana e canela.","Queijo branco (40 g) + 1 fruta permitida.","Cuscuz (100 g pronto) com frango desfiado (100 g), requeijão pasteurizado e tomate."],
+["Cuscuz (100 g pronto) + 2 ovos mexidos bem cozidos + queijo branco (30 g).","1 pera.","Almôndegas caseiras bem cozidas (120 g prontas) + arroz (100 g) + lentilha (1 concha pequena) + abobrinha.","Panqueca de banana com aveia e iogurte pasteurizado.","Morangos + queijo branco (40 g).","Batata (150 g) recheada com frango desfiado (100 g), requeijão pasteurizado e brócolis."],
+["1 pão francês + 2 ovos mexidos bem cozidos + queijo branco (30 g).","Melão (150 g).","Peixe bem cozido (120 g) + batata inglesa (150 g) + feijão (1 concha pequena) + salada.","Iogurte natural pasteurizado (170 g) + morangos + aveia (15 g).","1 banana + queijo branco (30 g).","Cuscuz (100 g pronto) com frango (100 g), queijo pasteurizado e legumes."],
+["Panqueca de banana com aveia e ovos bem cozidos + morangos.","1 fruta permitida.","Carne de panela bem cozida (120 g) + arroz (100 g) + feijão (1 concha pequena) + legumes.","Vitamina de banana com leite pasteurizado/UHT (200 ml) e aveia (20 g).","Iogurte natural pasteurizado (170 g).","Escondidinho de frango com mandioca + salada higienizada."],
+["Tapioca (50 g de goma) + 2 ovos mexidos bem cozidos + queijo branco (30 g) + mamão.","Melancia (150 g).","Frango assado (120 g) + arroz (100 g) + lentilha (1 concha pequena) + legumes.","Iogurte natural pasteurizado (170 g) + frutas permitidas + aveia.","1 pera + queijo branco (30 g).","Cuscuz (100 g pronto) + 2 ovos mexidos bem cozidos + queijo branco (30 g) + legumes salteados."]
+];
+const L=["Proteínas|Peito de frango|1,5 kg","Proteínas|Carne moída magra|500 g","Proteínas|Carne para panela|400 g","Proteínas|Filé de peixe baixo mercúrio|500 g",
+"Ovos e laticínios|Ovos|20 unidades","Ovos e laticínios|Queijo branco pasteurizado|400 g","Ovos e laticínios|Muçarela pasteurizada|150 g","Ovos e laticínios|Requeijão pasteurizado|1 pote de 200 g","Ovos e laticínios|Iogurte pasteurizado|8 potes de 170 g","Ovos e laticínios|Leite pasteurizado ou UHT|1 litro",
+"Cereais e tubérculos|Arroz|500 g","Cereais e tubérculos|Flocão de milho|500 g","Cereais e tubérculos|Goma de tapioca|500 g","Cereais e tubérculos|Aveia|250 g","Cereais e tubérculos|Pão francês|2 unidades","Cereais e tubérculos|Batata inglesa|1,5 kg","Cereais e tubérculos|Mandioca|1 kg",
+"Leguminosas|Feijão|500 g","Leguminosas|Lentilha|250 g",
+"Verduras e legumes|Alface|1 pé","Verduras e legumes|Tomate|5 unidades","Verduras e legumes|Cenoura|4 unidades","Verduras e legumes|Brócolis|2 cabeças pequenas","Verduras e legumes|Abobrinha|2 unidades","Verduras e legumes|Couve|1 maço pequeno","Verduras e legumes|Abóbora|400 g","Verduras e legumes|Pepino|2 unidades","Verduras e legumes|Cebola|4 unidades","Verduras e legumes|Alho|1 cabeça",
+"Frutas|Banana|10 unidades","Frutas|Morango|2 bandejas de 250 g","Frutas|Mamão|1 médio","Frutas|Maçã|3 unidades","Frutas|Pera|4 unidades","Frutas|Melão|1 pequeno","Frutas|Melancia|500 g",
+"Temperos|Azeite|","Temperos|Canela|","Temperos|Limão|"].map(s=>s.split("|"));
+
+let S={c:{},p:{},x:[],h:[]},W={d:"",n:0,g:3};
+try{const r=localStorage.getItem("ag-shop");if(r)S=Object.assign(S,JSON.parse(r));else[36,37,38].forEach(i=>S.c[i]=1)}catch(e){[36,37,38].forEach(i=>S.c[i]=1)}
+const today=()=>new Date().toISOString().slice(0,10);
+try{const r=localStorage.getItem("ag-water");if(r)W=JSON.parse(r)}catch(e){}
+if(W.d!==today()){W.d=today();W.n=0}
+const save=()=>{try{localStorage.setItem("ag-shop",JSON.stringify(S));localStorage.setItem("ag-water",JSON.stringify(W))}catch(e){}};
+
+const mins=t=>{const m=t.match(/(\d+)h(\d*)/);return +m[1]*60+(+m[2]||0)};
+const td=(new Date().getDay()+6)%7;
+let cur=td;
+const dt=i=>{const d=new Date();d.setDate(d.getDate()-td+i);return d.getDate()};
+
+function renderMenu(){
+  const n=new Date(),nm=n.getHours()*60+n.getMinutes();
+  const nx=cur===td?SL.findIndex(s=>mins(s[0])>=nm):-1;
+  $("#days").innerHTML=DS.map((d,i)=>`<button class="${i===cur?"on":""}" data-d="${i}">${d}<b>${dt(i)}</b>${i===td?"<i></i>":""}</button>`).join("");
+  $("#nx").textContent=cur!==td?"":nx>=0?`Próxima refeição: ${SL[nx][0]}, ${SL[nx][1].toLowerCase()}`:"As refeições de hoje já passaram. Bom descanso!";
+  $("#menu").innerHTML=M.map((m,i)=>`<section class="day${i===cur?" show":""}"><h2>${DN[i]}</h2>`+m.map((t,j)=>`<div class="meal c${j}${j==1||j==4?" opt":""}${i===cur&&j===nx?" next":""}"><b>${SL[j][0]}</b><div><small>${SL[j][1]}${j==1||j==4?" (se sentir fome)":""}</small><p>${t}</p></div></div>`).join("")+`</section>`).join("");
+}
+
+const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const num=s=>parseFloat(String(s||"").replace(/\./g,"").replace(",","."))||0;
+const BC=["Proteínas","Ovos e laticínios","Cereais e tubérculos","Leguminosas","Verduras e legumes","Frutas","Temperos","Limpeza","Higiene","Outros"];
+const all=()=>L.map((it,i)=>({id:String(i),cat:it[0],name:it[1],qty:it[2]})).concat(S.x).filter(o=>!S.h.includes(o.id));
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function totals(){
+  const a=all(),done=a.filter(o=>S.c[o.id]).length;
+  $("#cnt").textContent=`${done} de ${a.length}`;
+  $("#pg").style.width=(a.length?done/a.length*100:0)+"%";
+  $("#tot").textContent=brl(a.reduce((s,o)=>s+num(S.p[o.id]),0));
+}
+function renderShop(){
+  const only=$("#onlyN").checked,a=all(),cats=[...BC];
+  a.forEach(o=>{if(!cats.includes(o.cat))cats.push(o.cat)});
+  $("#cats").innerHTML=cats.map(c=>`<option value="${esc(c)}">`).join("");
+  let h="";
+  cats.forEach(c=>{
+    const its=a.filter(o=>o.cat===c&&!(only&&S.c[o.id]));
+    if(!its.length&&(only||!["Limpeza","Higiene"].includes(c)))return;
+    h+=`<div class="cat"><h3>${esc(c)}</h3>`+(its.length?its.map(o=>`<div class="it${S.c[o.id]?" done":""}"><input type="checkbox" data-i="${o.id}" ${S.c[o.id]?"checked":""} aria-label="Comprado: ${esc(o.name)}"><div class="n">${esc(o.name)}${o.qty?`<small>${esc(o.qty)}</small>`:""}</div><input class="pr" data-p="${o.id}" inputmode="decimal" placeholder="R$" value="${esc(S.p[o.id]||"")}" aria-label="Preço de ${esc(o.name)}"><button class="x" data-x="${o.id}" aria-label="Remover ${esc(o.name)}">×</button></div>`).join(""):`<p class="sub">Nenhum item ainda. Use o campo acima para adicionar.</p>`)+`</div>`;
+  });
+  $("#shop").innerHTML=h||`<p class="sub">Tudo comprado!</p>`;
+  totals();
+}
+$("#shop").addEventListener("change",e=>{const i=e.target.dataset.i;if(i!=null){S.c[i]=e.target.checked?1:0;save();renderShop()}});
+$("#shop").addEventListener("input",e=>{const p=e.target.dataset.p;if(p!=null){S.p[p]=e.target.value;save();totals()}});
+$("#shop").addEventListener("click",e=>{const x=e.target.dataset.x;if(x!=null){if(x[0]==="x")S.x=S.x.filter(o=>o.id!==x);else S.h.push(x);delete S.c[x];delete S.p[x];save();renderShop()}});
+$("#aB").onclick=()=>{
+  const n=$("#aN").value.trim();if(!n)return;
+  const c0=$("#aC").value.trim(),cat=[...BC,...S.x.map(o=>o.cat)].find(c=>c.toLowerCase()===c0.toLowerCase())||c0||"Outros";
+  S.x.push({id:"x"+Date.now(),cat,name:n,qty:$("#aQ").value.trim()});
+  $("#aN").value=$("#aQ").value="";save();renderShop();$("#aN").focus();
+};
+$("#aN").addEventListener("keydown",e=>{if(e.key==="Enter")$("#aB").click()});
+const RL="Nova compra: limpar marcações e preços";let rt=0;
+$("#rst").onclick=()=>{const b=$("#rst");if(rt){clearTimeout(rt);rt=0;S.c={};S.p={};save();b.textContent=RL;renderShop()}else{b.textContent="Toque de novo para confirmar";rt=setTimeout(()=>{rt=0;b.textContent=RL},4000)}};
+$("#onlyN").addEventListener("change",renderShop);
+
+function renderWater(){
+  const k=Math.max(W.g,W.n);
+  $("#wn").textContent=`${W.n} L`;
+  $("#wm").textContent=W.n>=W.g?"Meta do dia batida!":`Faltam ${W.g-W.n} L para a meta de ${W.g} L`;
+  $("#bt").innerHTML=Array.from({length:k},(_,i)=>`<button class="bo${i<W.n?" f":""}" data-b="${i}" aria-label="Garrafa ${i+1}"><span></span></button>`).join("");
+  document.querySelectorAll(".goal button").forEach(b=>b.classList.toggle("on",+b.dataset.g===W.g));
+  save();
+}
+$("#bt").addEventListener("click",e=>{const b=e.target.closest("[data-b]");if(b){const i=+b.dataset.b;W.n=W.n===i+1?i:i+1;renderWater()}});
+$("#wplus").onclick=()=>{W.n=Math.min(8,W.n+1);renderWater()};
+$("#wmin").onclick=()=>{W.n=Math.max(0,W.n-1);renderWater()};
+document.querySelector(".goal").addEventListener("click",e=>{if(e.target.dataset.g){W.g=+e.target.dataset.g;renderWater()}});
+
+$("#days").addEventListener("click",e=>{const d=e.target.closest("[data-d]");if(d){cur=+d.dataset.d;renderMenu()}});
+document.querySelector("nav").addEventListener("click",e=>{
+  const t=e.target.dataset.t;if(!t)return;
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b===e.target));
+  document.querySelectorAll(".panel").forEach(p=>p.classList.toggle("show",p.id==="p-"+t));
+  window.scrollTo(0,0);
+});
+renderMenu();renderShop();renderWater();
+</script>
+</body>
+</html>
